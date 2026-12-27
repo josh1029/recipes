@@ -1,10 +1,11 @@
-"""Builds the site from recipes.json. Edit recipes.json, then run: python3 build.py"""
+"""Builds the site from recipes.json. Edit recipes.json, then run: python3 build.py && python3 make_pdfs.py"""
 import json
 from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = 'Recipes by Chef Brittany'
+ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>'
 MEALS = ['Breakfast', 'Dinner', 'Sides', 'Dessert']
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">')
@@ -52,6 +53,7 @@ def recipe_page(r):
 <div class="row"><span class="eyebrow meal">{e(r["meal"])}</span><div class="tags">{tags(r)}</div></div>
 <h1>{e(r["title"])}</h1>
 <p class="lead">{e(r["desc"])}</p>{facts}
+<div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download recipe (PDF)</a></div>
 </section>
 <section class="cols">
 <div class="ing"><h2>Ingredients</h2>
