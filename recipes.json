@@ -40,5 +40,10 @@
 "facts":[["Slow cooker","4 or 6 hr"],["Stovetop","2 hr"],["Serves","6 to 8"]],
 "ingredients":[{"items":["1 (15 oz) can crushed tomatoes","1 (15 oz) can black beans, not drained","1 (15 oz) can pinto or cannellini beans, not drained","1 (15 oz) can corn, not drained","1 to 2 onions, fried","1 teaspoon minced garlic","1 chili seasoning packet","1 lb ground beef or turkey"]},{"heading":"Optional","items":["1 (15 oz) can chickpeas, not drained","1 bottle dark beer"]}],
 "method":[{"heading":"Slow cooker","steps":[["Combine the ingredients in a slow cooker, including the liquid from the cans. The meat goes in raw.","I like to put half of the crushed tomatoes on the bottom and half on top to help it mix together."],"Cook on high for 4 hours, or on low for 6 hours."]},{"heading":"Stovetop","steps":["Combine the ingredients in a large pot, including the liquid from the cans. The meat goes in raw.","Cook for 2 hours."]}],
-"note":["Check the temperature","Before serving, make sure the meat is cooked through: 160°F for ground beef, or 165°F for ground turkey."]}
+"note":["Check the temperature","Before serving, make sure the meat is cooked through: 160°F for ground beef, or 165°F for ground turkey."]},
+{"slug":"chatgpt-banana-bread","title":"ChatGPT Banana Bread","meal":"Dessert","tags":["Oven"],"time":"50 to 60 min","tint":"#F6E3A8",
+"desc":"A simple banana bread with melted butter and vanilla. Add chopped nuts or chocolate chips if you like.",
+"facts":[["Bake time","50 to 60 min"],["Oven temp","350°F"]],
+"ingredients":[{"items":["3 bananas","2 large eggs","½ cup melted butter","1 teaspoon vanilla","2 cups flour","1 teaspoon baking powder","½ teaspoon salt","1 cup sugar"]},{"heading":"Optional","items":["Chopped nuts or chocolate chips"]}],
+"method":[{"steps":["Mash the 3 bananas with a fork.","Add the eggs and combine.","Add the melted butter, salt, and vanilla.","Add the sugar and baking powder.","Add the flour.","Optional: add chopped nuts or chocolate chips right before you bake.","Bake at 350°F for 50 to 60 minutes."]}]}
 ]
