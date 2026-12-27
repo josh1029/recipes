@@ -78,7 +78,8 @@ footer .made{font-size:15px;color:#E8DCCB}
 [hidden]{display:none!important}
 .cook{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#FBF5EC;color:#2A2018}
 .cook::backdrop{background:#FBF5EC}
-.cook-bar{position:sticky;top:0;z-index:1;background:#2A2018;color:#FBF5EC;padding:max(12px,env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cook-top{position:sticky;top:0;z-index:1}
+.cook-bar{background:#2A2018;color:#FBF5EC;padding:max(12px,env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cook-bar h2{font-size:20px;line-height:1.2}
 .cook-bar p{font-size:14px;color:#E8DCCB;margin-top:2px}
 .cook-bar button{flex:none;border-color:#FBF5EC}
@@ -91,8 +92,20 @@ footer .made{font-size:15px;color:#E8DCCB}
 .cook summary::after{content:"Show";font:600 15px Inter,system-ui,sans-serif;color:#B83A1E}.cook details[open] summary::after{content:"Hide"}
 .checks{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px;font-size:21px;line-height:1.45}
 .cook details .checks{gap:0;font-size:18px;padding-bottom:10px}
-.checks label{display:flex;gap:14px;align-items:flex-start;font:inherit;cursor:pointer;padding:16px;background:#fff;border:1px solid #E8DCCB;border-radius:16px}
-.cook details label{padding:10px 0;border:0;border-radius:0}
+.checks label{display:flex;gap:14px;align-items:flex-start;font:inherit;cursor:pointer;padding:16px}
+ol.checks li{background:#fff;border:1px solid #E8DCCB;border-radius:16px}
+.times{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 16px 60px}
+.time-btn{background:#F6E3A8;border-color:#D9B94F;min-height:48px;font-size:16px}
+.tray{background:#F6E3A8;border-bottom:1px solid #D9B94F}
+.timer{display:flex;align-items:center;gap:8px;padding:10px 20px;max-width:760px;margin:0 auto}
+.timer+.timer{border-top:1px solid #E3CB7E}
+.timer div{flex:1;min-width:0;display:flex;flex-direction:column}
+.timer span{font-size:14px;font-weight:600}
+.timer strong{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
+.timer small{font-size:14px;margin-top:2px}
+.timer button{flex:none;padding:0 15px}
+.timer.over{background:#B83A1E;color:#fff;max-width:none}
+.cook details label{padding:10px 0}
 .checks input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;min-height:0;margin:0;padding:0;border:2.5px solid #8A7663;border-radius:50%;background:#fff}
 .cook details input{width:26px;height:26px}
 .checks input:checked{background:#3F5B45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/80% no-repeat;border-color:#3F5B45}
