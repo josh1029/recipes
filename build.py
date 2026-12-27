@@ -72,7 +72,7 @@ def index(recipes):
 
     cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}">
 <div class="top" style="background:{r["tint"]}">{e(r["time"])}</div>
-<div class="body"><span class="eyebrow meal">{e(r["meal"])}</span><h3>{e(r["title"])}</h3><p>{e(r["desc"])}</p><span class="yield">{e(r["yield"])}</span><div class="tags">{tags(r)}</div></div>
+<div class="body"><span class="eyebrow meal">{e(r["meal"])}</span><h3>{e(r["title"])}</h3><p>{e(r["desc"])}</p>{f'<span class="yield">{e(r["yield"])}</span>' if r.get("yield") else ""}<div class="tags">{tags(r)}</div></div>
 </a>''' for r in recipes)
     lead = 'Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.'
     main = f'''<section class="intro">
