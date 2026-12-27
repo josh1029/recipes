@@ -15,6 +15,7 @@ for part in filter(None, os.environ.get('FONTS', '').split(',')):
     css += f'@font-face{{font-family:{name};font-style:{style};font-weight:100 900;src:url(data:font/woff2;base64,{b64(path)})}}'
 recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
 ICON = 'meatballs-and-sauce'
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))  # optional: just these slugs
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -28,6 +29,8 @@ with sync_playwright() as p:
 
     jpg = dict(type='jpeg', quality=86)
     for r in recipes:
+        if ONLY and r['slug'] not in ONLY:
+            continue
         shot(f'''<div style="width:1200px;height:630px;background:{r["tint"]};display:flex;align-items:center;gap:20px;padding:50px 40px 50px 70px">
 <div style="flex:1"><h1 style="font-size:{76 if len(r["title"]) < 26 else 66}px">{e(r["title"])}</h1><p style="font-size:30px;font-weight:600;margin-top:28px">Recipes by Chef Brittany</p></div>
 <img src="{sticker(r["slug"])}" style="width:560px;transform:rotate(3deg)"></div>''', f'previews/{r["slug"]}.jpg', **jpg)
@@ -37,4 +40,4 @@ with sync_playwright() as p:
     for name, size in (('icon-512', 512), ('icon-192', 192), ('apple-touch-icon', 180)):
         shot(f'<div style="width:{size}px;height:{size}px;background:#F6E3A8;display:grid;place-items:center"><img src="{sticker(ICON)}" style="width:{size * .92}px"></div>', f'icons/{name}.png', size, size)
     browser.close()
-print('Made', len(recipes) + 1, 'previews and 3 icons')
+print('Previews and icons done')

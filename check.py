@@ -1,0 +1,45 @@
+"""Checks the built site before publishing. Exits with an error if anything is wrong."""
+import json, re, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parent
+recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
+bad = []
+squash = lambda t: re.sub(r'\s', '', t)
+if (ROOT / 'CNAME').read_text().strip() != 'josh-britt.com':
+    bad.append('CNAME must say josh-britt.com')
+for r in recipes:
+    s = r['slug']
+    for f in (f'{s}.html', f'stickers/{s}.png', f'previews/{s}.jpg', f'downloads/{s}.pdf'):
+        if not (ROOT / f).exists():
+            bad.append(f'missing {f}')
+    if '[' in json.dumps([r['title'], r['desc'], r.get('yield', '')] + [i for b in r['ingredients'] for i in b['items']])[1:-1]:
+        bad.append(f'{s}: looks like a placeholder is left in')
+    if (ROOT / f'downloads/{s}.pdf').exists():
+        pdf = PdfReader(ROOT / f'downloads/{s}.pdf')
+        text = squash(' '.join(p.extract_text() for p in pdf.pages))
+        steps = [x if isinstance(x, str) else x[0] for b in r['method'] for x in b.get('steps', [])]
+        if len(pdf.pages) != 1:
+            bad.append(f'{s}: PDF is {len(pdf.pages)} pages')
+        bad += [f'{s}: PDF is out of date, missing "{t}"' for t in [i for b in r['ingredients'] for i in b['items']] + steps if squash(t) not in text]
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    for width in (390, 1200):
+        page = browser.new_page(viewport=dict(width=width, height=844))
+        page.on('pageerror', lambda e: bad.append(f'script error: {e}'))
+        for name in ['index'] + [r['slug'] for r in recipes]:
+            page.goto((ROOT / f'{name}.html').as_uri())
+            if page.evaluate('[...document.images].some(i => !i.naturalWidth)'):
+                bad.append(f'{name}: a picture is missing')
+            if page.evaluate('document.documentElement.scrollWidth') > width:
+                bad.append(f'{name}: too wide at {width}px')
+            if name != 'index':
+                want = page.locator('.ing li, .method li').count()
+                page.click('#cook')
+                if page.locator('.cook input').count() != want:
+                    bad.append(f'{name}: cook mode is missing steps')
+    browser.close()
+print('\n'.join(bad) if bad else f'All good: {len(recipes)} recipes')
+sys.exit(bool(bad))

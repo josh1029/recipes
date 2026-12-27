@@ -7,6 +7,7 @@ from pypdf import PdfReader, PdfWriter
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'downloads'
 OUT.mkdir(exist_ok=True)
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))  # optional: just these slugs
 # Optional: FONTS="Fraunces:normal:/a.woff2,Inter:normal:/b.woff2" embeds local fonts when Google Fonts can't be reached.
 css = ''
 for part in filter(None, os.environ.get('FONTS', '').split(',')):
@@ -18,6 +19,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page()
     for r in json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8')):
+        if ONLY and r['slug'] not in ONLY:
+            continue
         page.goto((ROOT / f'{r["slug"]}.html').as_uri())
         if css:
             page.add_style_tag(content=css)
