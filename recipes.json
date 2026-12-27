@@ -35,9 +35,9 @@
 "facts":[["Bake time","45 min"],["Serves","2 to 4"],["Oven temp","350°F"]],
 "ingredients":[{"items":["2 to 3 chicken breasts","3 potatoes, cut into large cubes","2 to 3 bunches string beans","1 cup Italian dressing","2 to 3 tablespoons Italian dressing seasoning (from a packet)","Salt and pepper, to taste"]},{"heading":"Equipment","items":["9 x 13 baking dish"]}],
 "method":[{"steps":["Preheat the oven to 350°F.","In a greased 9 x 13 baking dish, place the chicken in one third, the potatoes in the middle third, and the string beans in the remaining third.","Pour the cup of Italian dressing over the chicken.","Sprinkle the Italian dressing seasoning over the chicken.","Salt and pepper to taste.","Cook uncovered in the oven for 45 minutes."]}]},
-{"slug":"chili","title":"Chili","meal":"Dinner","tags":["Stovetop","Slow cooker"],"time":"6 hr","tint":"#F2C9BE",
+{"slug":"chili","title":"Chili","meal":"Dinner","tags":["Stovetop","Slow cooker"],"time":"2 to 6 hr","yield":"Serves 6 to 8","tint":"#F2C9BE",
 "desc":"A hearty chili with ground beef or turkey, two kinds of beans, corn, and fried onions.",
-"facts":[["Slow cooker","6 hr"]],
-"ingredients":[{"items":["1 can crushed tomatoes","1 can black beans, drained","1 can pinto or cannellini beans, drained","1 can corn","1 to 2 onions, fried","1 teaspoon minced garlic","1 chili seasoning packet","1 lb ground beef or turkey"]},{"heading":"Optional","items":["1 can chickpeas, drained","1 bottle dark beer"]}],
-"method":[{"heading":"Slow cooker","steps":[["Combine the ingredients in a slow cooker.","I like to put half of the crushed tomatoes on the bottom and half on top to help it mix together."],"Cook on high for 2 hours.","Cook on low for 4 hours."]},{"heading":"Stovetop","text":"You can also make this in a large pot on the stove."}]}
+"facts":[["Slow cooker","4 or 6 hr"],["Stovetop","2 hr"],["Serves","6 to 8"]],
+"ingredients":[{"items":["1 (15 oz) can crushed tomatoes","1 (15 oz) can black beans, drained","1 (15 oz) can pinto or cannellini beans, drained","1 (15 oz) can corn, not drained","1 to 2 onions, fried","1 teaspoon minced garlic","1 chili seasoning packet","1 lb ground beef or turkey"]},{"heading":"Optional","items":["1 (15 oz) can chickpeas, drained","1 bottle dark beer"]}],
+"method":[{"heading":"Slow cooker","steps":[["Combine the ingredients in a slow cooker. The meat goes in raw.","I like to put half of the crushed tomatoes on the bottom and half on top to help it mix together."],"Cook on high for 4 hours, or on low for 6 hours."]},{"heading":"Stovetop","steps":["Combine the ingredients in a large pot. The meat goes in raw.","Cook for 2 hours."]}]}
 ]
