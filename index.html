@@ -9,10 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://josh-britt.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Recipes by Chef Brittany">
+<meta property="og:title" content="Recipes by Chef Brittany">
+<meta property="og:description" content="Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.">
+<meta property="og:url" content="https://josh-britt.com/">
+<meta property="og:image" content="https://josh-britt.com/previews/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Chef Brittany">
+<meta name="theme-color" content="#FBF5EC">
 </head>
 <body>
-<header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a><a href="#recipes">Browse recipes</a></header>
-<main class="wrap">
+<header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a><a class="browse" href="#recipes">Browse recipes</a></header>
+<main class="wrap home">
 <section class="intro">
 <span class="eyebrow">Family recipes, written down</span>
 <h1>Recipes by Chef Brittany</h1>
@@ -20,7 +35,7 @@
 <div class="search"><label for="search">Search recipes</label><input id="search" type="search" placeholder="Try meatballs, chicken, or cookies"></div>
 </section>
 <section class="list" id="recipes">
-<div class="filters"><div class="group" role="group" aria-label="Meal"><span class="label">Meal</span><div class="row"><button type="button" data-key="meal" data-value="All" aria-pressed="true">All</button><button type="button" data-key="meal" data-value="Dinner" aria-pressed="false">Dinner</button><button type="button" data-key="meal" data-value="Sides" aria-pressed="false">Sides</button><button type="button" data-key="meal" data-value="Dessert" aria-pressed="false">Dessert</button></div></div><div class="group" role="group" aria-label="Cooking method"><span class="label">Cooking method</span><div class="row"><button type="button" data-key="tag" data-value="All" aria-pressed="true">All</button><button type="button" data-key="tag" data-value="Stovetop" aria-pressed="false">Stovetop</button><button type="button" data-key="tag" data-value="Slow cooker" aria-pressed="false">Slow cooker</button><button type="button" data-key="tag" data-value="Oven" aria-pressed="false">Oven</button><button type="button" data-key="tag" data-value="No-cook" aria-pressed="false">No-cook</button></div></div></div>
+<div class="filters"><div class="group" role="group" aria-label="Meal"><span class="label">Meal</span><div class="row"><button type="button" data-key="meal" data-value="All" aria-pressed="true">All meals</button><button type="button" data-key="meal" data-value="Dinner" aria-pressed="false">Dinner</button><button type="button" data-key="meal" data-value="Sides" aria-pressed="false">Sides</button><button type="button" data-key="meal" data-value="Dessert" aria-pressed="false">Dessert</button></div></div><div class="group" role="group" aria-label="Cooking method"><span class="label">Cooking method</span><div class="row"><button type="button" data-key="tag" data-value="All" aria-pressed="true">All methods</button><button type="button" data-key="tag" data-value="Stovetop" aria-pressed="false">Stovetop</button><button type="button" data-key="tag" data-value="Slow cooker" aria-pressed="false">Slow cooker</button><button type="button" data-key="tag" data-value="Oven" aria-pressed="false">Oven</button><button type="button" data-key="tag" data-value="No-cook" aria-pressed="false">No-cook</button></div></div></div>
 <span class="count" id="count" aria-live="polite">11 recipes</span>
 <div class="grid">
 <a class="card" href="meatballs-and-sauce.html" data-meal="Dinner" data-tags="Stovetop|Slow cooker">

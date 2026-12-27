@@ -9,6 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://josh-britt.com/chili.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Recipes by Chef Brittany">
+<meta property="og:title" content="Chili">
+<meta property="og:description" content="A hearty chili with ground beef or turkey, two kinds of beans, corn, and fried onions.">
+<meta property="og:url" content="https://josh-britt.com/chili.html">
+<meta property="og:image" content="https://josh-britt.com/previews/chili.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Chef Brittany">
+<meta name="theme-color" content="#FBF5EC">
 </head>
 <body>
 <header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a><a href="./">All recipes</a></header>
@@ -18,7 +33,7 @@
 <h1>Chili</h1>
 <p class="lead">A hearty chili with ground beef or turkey, two kinds of beans, corn, and fried onions.</p>
 <div class="facts"><div class="fact"><span>Slow cooker</span><span class="serif">4 or 6 hr</span></div><div class="fact"><span>Stovetop</span><span class="serif">2 hr</span></div><div class="fact"><span>Serves</span><span class="serif">6 to 8</span></div></div>
-<div class="save"><a class="btn" href="downloads/chili.pdf" download="chili.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download recipe (PDF)</a></div>
+<div class="save"><a class="btn" href="downloads/chili.pdf" download="chili.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download recipe (PDF)</a><button type="button" class="cook-btn" id="cook" data-tags="Stovetop|Slow cooker" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
 <div class="ing"><h2>Ingredients</h2>
@@ -26,13 +41,14 @@
 <h3>Optional</h3>
 <ul><li>1 (15 oz) can chickpeas, not drained</li><li>1 bottle dark beer</li></ul></div>
 <div class="method"><h2>Method</h2>
-<h3>Slow cooker</h3>
-<ol><li>Combine the ingredients in a slow cooker, including the liquid from the cans. The meat goes in raw.<span class="tip">I like to put half of the crushed tomatoes on the bottom and half on top to help it mix together.</span></li><li>Cook on high for 4 hours, or on low for 6 hours.</li></ol>
-<h3>Stovetop</h3>
-<ol><li>Combine the ingredients in a large pot, including the liquid from the cans. The meat goes in raw.</li><li>Cook for 2 hours.</li></ol>
+<div class="part" data-name="Slow cooker"><h3>Slow cooker</h3>
+<ol><li>Combine the ingredients in a slow cooker, including the liquid from the cans. The meat goes in raw.<span class="tip">I like to put half of the crushed tomatoes on the bottom and half on top to help it mix together.</span></li><li>Cook on high for 4 hours, or on low for 6 hours.</li></ol></div>
+<div class="part" data-name="Stovetop"><h3>Stovetop</h3>
+<ol><li>Combine the ingredients in a large pot, including the liquid from the cans. The meat goes in raw.</li><li>Cook for 2 hours.</li></ol></div>
 <div class="note"><span class="eyebrow">Check the temperature</span><p>Before serving, make sure the meat is cooked through: 160°F for ground beef, or 165°F for ground turkey.</p></div></div>
 </section>
 </main>
 <footer><div class="wrap bar"><span class="brand serif">Recipes by Chef Brittany</span><a href="./">Back to all recipes</a></div></footer>
+<script src="cook.js"></script>
 </body>
 </html>

@@ -1,17 +1,18 @@
-"""Builds the site from recipes.json. Edit recipes.json, then run: python3 build.py && python3 make_pdfs.py"""
+"""Builds the site from recipes.json. Edit recipes.json, then run: python3 build.py && python3 make_images.py && python3 make_pdfs.py"""
 import json
 from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = 'Recipes by Chef Brittany'
+URL = 'https://josh-britt.com/'
 ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>'
 MEALS = ['Breakfast', 'Dinner', 'Sides', 'Dessert']
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">')
 
 
-def page(title, desc, nav, main, foot, script=''):
+def page(title, desc, nav, main, foot, script='', path='', image='home', share=''):
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -21,10 +22,25 @@ def page(title, desc, nav, main, foot, script=''):
 <meta name="description" content="{e(desc)}">
 {FONTS}
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="{URL}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{e(share or title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{URL}{path}">
+<meta property="og:image" content="{URL}previews/{image}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Chef Brittany">
+<meta name="theme-color" content="#FBF5EC">
 </head>
 <body>
 <header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a>{nav}</header>
-<main class="wrap">
+<main class="wrap{' home' if not path else ''}">
 {main}
 </main>
 <footer><div class="wrap bar"><span class="brand serif">{SITE}</span>{foot}</div></footer>
@@ -46,14 +62,14 @@ def recipe_page(r):
     facts = f'\n<div class="facts">{facts}</div>' if facts else ''
     head = lambda b: f'<h3>{e(b["heading"])}</h3>\n' if b.get('heading') else ''
     ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
-    method = '\n'.join(head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
-                       + ('<ol>' + ''.join(map(step, b['steps'])) + '</ol>' if b.get('steps') else '') for b in r['method'])
+    method = '\n'.join(f'<div class="part" data-name="{e(b.get("heading", ""))}">' + head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
+                       + ('<ol>' + ''.join(map(step, b['steps'])) + '</ol>' if b.get('steps') else '') + '</div>' for b in r['method'])
     note = f'\n<div class="note"><span class="eyebrow">{e(r["note"][0])}</span><p>{e(r["note"][1])}</p></div>' if r.get('note') else ''
     main = f'''<section class="intro hero"><img class="sticker" src="stickers/{r["slug"]}.png" alt="" width="520" height="464">
 <div class="row"><span class="eyebrow meal">{e(r["meal"])}</span><div class="tags">{tags(r)}</div></div>
 <h1>{e(r["title"])}</h1>
 <p class="lead">{e(r["desc"])}</p>{facts}
-<div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download recipe (PDF)</a></div>
+<div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download recipe (PDF)</a><button type="button" class="cook-btn" id="cook" data-tags="{e("|".join(r["tags"]))}" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
 <div class="ing"><h2>Ingredients</h2>
@@ -61,7 +77,8 @@ def recipe_page(r):
 <div class="method"><h2>Method</h2>
 {method}{note}</div>
 </section>'''
-    return page(f'{r["title"]} | {SITE}', r['desc'], '<a href="./">All recipes</a>', main, '<a href="./">Back to all recipes</a>')
+    return page(f'{r["title"]} | {SITE}', r['desc'], '<a href="./">All recipes</a>', main, '<a href="./">Back to all recipes</a>',
+                '<script src="cook.js"></script>\n', f'{r["slug"]}.html', r['slug'], r['title'])
 
 
 def index(recipes):
@@ -69,7 +86,7 @@ def index(recipes):
     meals = [m for m in MEALS if any(r['meal'] == m for r in recipes)]
 
     def group(label, key, names):
-        btns = ''.join(f'<button type="button" data-key="{key}" data-value="{e(n)}" aria-pressed="{"true" if n == "All" else "false"}">{e(n)}</button>' for n in ['All'] + names)
+        btns = ''.join(f'<button type="button" data-key="{key}" data-value="{e(n)}" aria-pressed="{"true" if n == "All" else "false"}">{e(n)}</button>' for n in ['All'] + names).replace('>All<', f'>All {"meals" if key == "meal" else "methods"}<')
         return f'<div class="group" role="group" aria-label="{label}"><span class="label">{label}</span><div class="row">{btns}</div></div>'
 
     cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}">
@@ -91,7 +108,7 @@ def index(recipes):
 </div>
 <div class="empty" id="empty" hidden><p class="serif">No recipes match yet.</p><p>Try a different word, meal, or cooking method.</p></div>
 </section>'''
-    return page(SITE, lead, '<a href="#recipes">Browse recipes</a>', main,
+    return page(SITE, lead, '<a class="browse" href="#recipes">Browse recipes</a>', main,
                 '<span class="made">Made for friends and family. New recipes added as they are cooked.</span>', '<script src="filter.js"></script>\n')
 
 
