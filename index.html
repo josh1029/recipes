@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes by Chef Brittany</title>
+<meta name="description" content="Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a><a href="#recipes">Browse recipes</a></header>
+<main class="wrap">
+<section class="intro">
+<span class="eyebrow">Family recipes, written down</span>
+<h1>Recipes by Chef Brittany</h1>
+<p class="lead">Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.</p>
+<div class="search"><label for="search">Search recipes</label><input id="search" type="search" placeholder="Try meatballs, chicken, or cookies"></div>
+</section>
+<section class="list" id="recipes">
+<div class="filters"><div class="group" role="group" aria-label="Meal"><span class="label">Meal</span><div class="row"><button type="button" data-key="meal" data-value="All" aria-pressed="true">All</button><button type="button" data-key="meal" data-value="Dinner" aria-pressed="false">Dinner</button><button type="button" data-key="meal" data-value="Dessert" aria-pressed="false">Dessert</button></div></div><div class="group" role="group" aria-label="Cooking method"><span class="label">Cooking method</span><div class="row"><button type="button" data-key="tag" data-value="All" aria-pressed="true">All</button><button type="button" data-key="tag" data-value="Stovetop" aria-pressed="false">Stovetop</button><button type="button" data-key="tag" data-value="Slow cooker" aria-pressed="false">Slow cooker</button><button type="button" data-key="tag" data-value="Oven" aria-pressed="false">Oven</button></div></div></div>
+<span class="count" id="count" aria-live="polite">3 recipes</span>
+<div class="grid">
+<a class="card" href="meatballs-and-sauce.html" data-meal="Dinner" data-tags="Stovetop|Slow cooker">
+<div class="top" style="background:#F2C9BE">4 to 8 hr</div>
+<div class="body"><span class="eyebrow meal">Dinner</span><h3>Meatballs and Sauce</h3><p>Golf ball sized meatballs cooked right in a garlicky tomato sauce, in the slow cooker or on the stovetop.</p><span class="yield">Makes about 20 meatballs</span><div class="tags"><span class="tag">Stovetop</span><span class="tag">Slow cooker</span></div></div>
+</a>
+<a class="card" href="daddys-chicken.html" data-meal="Dinner" data-tags="Oven">
+<div class="top" style="background:#F3D9C4">1 hr</div>
+<div class="body"><span class="eyebrow meal">Dinner</span><h3>Daddy’s Chicken</h3><p>Chicken layered with Swiss cheese and creamy mushroom soup, then baked under buttery stuffing.</p><span class="yield">Serves 2 to 4</span><div class="tags"><span class="tag">Oven</span></div></div>
+</a>
+<a class="card" href="chocolate-chip-cookies.html" data-meal="Dessert" data-tags="Oven">
+<div class="top" style="background:#E7D3E0">9 to 13 min</div>
+<div class="body"><span class="eyebrow meal">Dessert</span><h3>Chocolate Chip Cookies</h3><p>Made with partly melted butter, so they spread more than a typical cookie. Cool them on a rack for a crispier finish.</p><span class="yield">Makes about 60 cookies</span><div class="tags"><span class="tag">Oven</span></div></div>
+</a>
+</div>
+<div class="empty" id="empty" hidden><p class="serif">No recipes match yet.</p><p>Try a different word, meal, or cooking method.</p></div>
+</section>
+</main>
+<footer><div class="wrap bar"><span class="brand serif">Recipes by Chef Brittany</span><span class="made">Made for friends and family. New recipes added as they are cooked.</span></div></footer>
+<script src="filter.js"></script>
+</body>
+</html>

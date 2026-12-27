@@ -1,0 +1,100 @@
+"""Builds the site from recipes.json. Edit recipes.json, then run: python3 build.py"""
+import json
+from html import escape as e
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SITE = 'Recipes by Chef Brittany'
+MEALS = ['Breakfast', 'Dinner', 'Sides', 'Dessert']
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">')
+
+
+def page(title, desc, nav, main, foot, script=''):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{FONTS}
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar"><a class="brand serif" href="./">Chef Brittany</a>{nav}</header>
+<main class="wrap">
+{main}
+</main>
+<footer><div class="wrap bar"><span class="brand serif">{SITE}</span>{foot}</div></footer>
+{script}</body>
+</html>
+'''
+
+
+def tags(r):
+    return ''.join(f'<span class="tag">{e(t)}</span>' for t in r['tags'])
+
+
+def step(s):
+    return f'<li>{e(s)}</li>' if isinstance(s, str) else f'<li>{e(s[0])}<span class="tip">{e(s[1])}</span></li>'
+
+
+def recipe_page(r):
+    facts = ''.join(f'<div class="fact"><span>{e(k)}</span><span class="serif">{e(v)}</span></div>' for k, v in r['facts'])
+    head = lambda b: f'<h3>{e(b["heading"])}</h3>\n' if b.get('heading') else ''
+    ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
+    method = '\n'.join(head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
+                       + ('<ol>' + ''.join(map(step, b['steps'])) + '</ol>' if b.get('steps') else '') for b in r['method'])
+    note = f'\n<div class="note"><span class="eyebrow">{e(r["note"][0])}</span><p>{e(r["note"][1])}</p></div>' if r.get('note') else ''
+    main = f'''<section class="intro">
+<div class="row"><span class="eyebrow meal">{e(r["meal"])}</span><div class="tags">{tags(r)}</div></div>
+<h1>{e(r["title"])}</h1>
+<p class="lead">{e(r["desc"])}</p>
+<div class="facts">{facts}</div>
+</section>
+<section class="cols">
+<div class="ing"><h2>Ingredients</h2>
+{ing}</div>
+<div class="method"><h2>Method</h2>
+{method}{note}</div>
+</section>'''
+    return page(f'{r["title"]} | {SITE}', r['desc'], '<a href="./">All recipes</a>', main, '<a href="./">Back to all recipes</a>')
+
+
+def index(recipes):
+    all_tags = list(dict.fromkeys(t for r in recipes for t in r['tags']))
+    meals = [m for m in MEALS if any(r['meal'] == m for r in recipes)]
+
+    def group(label, key, names):
+        btns = ''.join(f'<button type="button" data-key="{key}" data-value="{e(n)}" aria-pressed="{"true" if n == "All" else "false"}">{e(n)}</button>' for n in ['All'] + names)
+        return f'<div class="group" role="group" aria-label="{label}"><span class="label">{label}</span><div class="row">{btns}</div></div>'
+
+    cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}">
+<div class="top" style="background:{r["tint"]}">{e(r["time"])}</div>
+<div class="body"><span class="eyebrow meal">{e(r["meal"])}</span><h3>{e(r["title"])}</h3><p>{e(r["desc"])}</p><span class="yield">{e(r["yield"])}</span><div class="tags">{tags(r)}</div></div>
+</a>''' for r in recipes)
+    lead = 'Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.'
+    main = f'''<section class="intro">
+<span class="eyebrow">Family recipes, written down</span>
+<h1>{SITE}</h1>
+<p class="lead">{lead}</p>
+<div class="search"><label for="search">Search recipes</label><input id="search" type="search" placeholder="Try meatballs, chicken, or cookies"></div>
+</section>
+<section class="list" id="recipes">
+<div class="filters">{group("Meal", "meal", meals)}{group("Cooking method", "tag", all_tags)}</div>
+<span class="count" id="count" aria-live="polite">{len(recipes)} recipes</span>
+<div class="grid">
+{cards}
+</div>
+<div class="empty" id="empty" hidden><p class="serif">No recipes match yet.</p><p>Try a different word, meal, or cooking method.</p></div>
+</section>'''
+    return page(SITE, lead, '<a href="#recipes">Browse recipes</a>', main,
+                '<span class="made">Made for friends and family. New recipes added as they are cooked.</span>', '<script src="filter.js"></script>\n')
+
+
+recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
+(ROOT / 'index.html').write_text(index(recipes), encoding='utf-8')
+for r in recipes:
+    (ROOT / f'{r["slug"]}.html').write_text(recipe_page(r), encoding='utf-8')
+print(f'Built {len(recipes)} recipes')
