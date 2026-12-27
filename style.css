@@ -59,3 +59,14 @@ footer .wrap{padding-top:36px;padding-bottom:36px}
 footer .brand{font-size:20px}footer a{color:#F6E3A8}footer a:hover{color:#fff}
 footer .made{font-size:15px;color:#E8DCCB}
 @media print{header,footer{display:none}}
+
+.top{height:168px;justify-content:space-between;gap:8px}
+.top span{flex:1}
+.top img{width:172px;height:auto;flex:none;align-self:center;margin-right:-6px;transform:rotate(3deg);transition:transform .2s}
+.card:nth-child(even) .top img{transform:rotate(-3deg)}
+.card:hover .top img{transform:rotate(0) scale(1.06)}
+.hero{position:relative}
+.sticker{width:300px;height:auto;transform:rotate(3deg)}
+@media(min-width:900px){.hero{padding-right:340px}.sticker{position:absolute;right:0;top:-10px}}
+@media(max-width:899px){.sticker{width:210px;align-self:center;order:-1}}
+@media(prefers-reduced-motion:reduce){.top img{transition:none}}
