@@ -29,7 +29,7 @@ When only the words change, run `./rebuild.sh <slug>` so the PDF is updated too.
 | `facts` | Up to three `[label, value]` pairs, such as `["Oven temp", "350°F"]`. |
 | `ingredients` | Blocks of `items`, each with an optional `heading` (`Topping`, `Optional`, `Equipment`). |
 | `method` | Blocks with an optional `heading` and `text`, plus `steps`. A step is text, or `[step, tip]` for smaller text under it. |
-| `note` | `[title, text]`, shown in a box after the steps. |
+| `note` | `[title, text]`, shown in a box after the steps. For more than one, use a list of them. |
 
 If a recipe can be cooked two ways, give each its own method block with a heading that **exactly matches its tag** (`Slow cooker`, `Stovetop`). Cook mode then lets people pick one.
 
@@ -52,7 +52,8 @@ Don't draw brands or known characters.
 ## How it's built
 
 - `build.py` makes the pages. `style.css` styles the site and also the PDFs (its `@media print` part).
-- `filter.js` runs search and filters. `cook.js` runs cook mode, keep-screen-on and timers.
+- `404.html` is the "recipe not found" page, also made by `build.py`.
+- `filter.js` runs search (cards and ingredients) and filters. `cook.js` runs cook mode, saved checkmarks, keep-screen-on and timers.
 - `make_stickers.py`, `make_images.py` (link previews, app icons) and `make_pdfs.py` make the pictures and PDFs. `check.py` tests everything.
 - The HTML files, `previews/`, `downloads/` and `stickers/*.png` are generated. Don't edit them by hand.
 - Fonts are Fraunces (headings) and Inter. Background `#FBF5EC`, text `#2A2018`, red `#B83A1E`, green `#3F5B45`.

@@ -7,6 +7,11 @@
   const KEY = 'timers:' + location.pathname;
   let timers = [], tray, ticking, sound;
   try { timers = (JSON.parse(localStorage.getItem(KEY)) || []).filter((t) => t.end > Date.now() - 36e5); } catch { timers = []; }
+  // Checkmarks last 12 hours, so a page that reloads mid-recipe picks up where it was.
+  const DONE = 'checks:' + location.pathname;
+  let done = { at: 0, marks: [], way: '' };
+  try { const d = JSON.parse(localStorage.getItem(DONE)); if (d && d.at > Date.now() - 432e5) done = d; } catch {}
+  const keep = () => { done.at = Date.now(); try { localStorage.setItem(DONE, JSON.stringify(done)); } catch {} btnText(); };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(timers.map(({ name, end, long }) => ({ name, end, long })))); } catch {} };
   const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const left = (ms) => {
@@ -30,7 +35,7 @@
       tone.connect(vol).connect(sound.destination); tone.start(at); tone.stop(at + 0.55);
     });
   };
-  const btnText = () => { btn.textContent = timers.length ? 'Back to cook mode (timer on)' : 'Start cook mode'; };
+  const btnText = () => { btn.textContent = timers.length ? 'Back to cook mode (timer on)' : done.marks.length ? 'Back to cook mode' : 'Start cook mode'; };
   const tick = () => {
     const now = Date.now();
     let ringing = false;
@@ -82,11 +87,17 @@
     }
     if (row.children.length) item.append(row);
   };
-  const checks = (list) => {
+  const checks = (list, part) => {
     const out = make(list.tagName, 'checks');
     for (const li of list.children) {
       const item = make('li'), label = make('label'), box = make('input'), text = make('span');
       box.type = 'checkbox';
+      const mark = part + ': ' + li.textContent;
+      box.checked = done.marks.includes(mark);
+      box.addEventListener('change', () => {
+        done.marks = done.marks.filter((m) => m !== mark); if (box.checked) done.marks.push(mark);
+        clear.hidden = !done.marks.length; keep();
+      });
       text.append(...[...li.childNodes].map((n) => n.cloneNode(true)));
       label.append(box, text); item.append(label);
       if (list.tagName === 'OL') addTimes(item, li);
@@ -94,7 +105,7 @@
     }
     return out;
   };
-  let dialog, status, lock = null;
+  let dialog, status, clear, lock = null;
   const keepOn = async () => {
     try {
       lock = await navigator.wakeLock.request('screen');
@@ -107,21 +118,26 @@
     dialog = make('dialog', 'cook');
     const title = document.querySelector('h1').textContent;
     dialog.setAttribute('aria-label', 'Cook mode: ' + title);
-    const bar = make('div', 'cook-bar'), names = make('div'), done = make('button', '', 'Exit');
+    const bar = make('div', 'cook-bar'), names = make('div'), exit = make('button', '', 'Exit');
     status = make('p'); status.setAttribute('role', 'status');
     names.append(make('h2', '', title), status);
-    done.type = 'button'; done.addEventListener('click', () => dialog.close());
-    bar.append(names, done);
+    exit.type = 'button'; exit.addEventListener('click', () => dialog.close());
+    bar.append(names, exit);
     const body = make('div', 'cook-body');
+    clear = make('button', 'clear', 'Clear checkmarks'); clear.type = 'button'; clear.hidden = !done.marks.length;
+    clear.addEventListener('click', () => {
+      for (const b of dialog.querySelectorAll('.checks input')) b.checked = false;
+      done.marks = []; keep(); clear.hidden = true; ing.open = true; dialog.scrollTo(0, 0); exit.focus();
+    });
     const ing = make('details'); ing.open = true; ing.append(make('summary', '', 'Ingredients'));
     for (const n of document.querySelector('.ing').children) {
-      if (n.tagName === 'UL') ing.append(checks(n)); else if (n.tagName === 'H3') ing.append(make('h4', '', n.textContent));
+      if (n.tagName === 'UL') ing.append(checks(n, 'Ingredients')); else if (n.tagName === 'H3') ing.append(make('h4', '', n.textContent));
     }
     body.append(ing);
     const tags = btn.dataset.tags.split('|');
     const parts = [...document.querySelectorAll('.part')].map((p) => {
       const box = make('div', 'part'); box.dataset.name = p.dataset.name;
-      for (const n of p.children) box.append(n.tagName === 'OL' ? checks(n) : n.cloneNode(true));
+      for (const n of p.children) box.append(n.tagName === 'OL' ? checks(n, p.dataset.name) : n.cloneNode(true));
       return box;
     });
     const ways = parts.filter((p) => tags.includes(p.dataset.name));
@@ -131,11 +147,12 @@
         for (const w of ways) w.hidden = w.dataset.name !== name;
         for (const b of row.children) b.setAttribute('aria-pressed', String(b.textContent === name));
       };
-      for (const w of ways) { const b = make('button', '', w.dataset.name); b.type = 'button'; b.addEventListener('click', () => show(b.textContent)); row.append(b); }
-      body.append(row); show(ways[0].dataset.name);
+      for (const w of ways) { const b = make('button', '', w.dataset.name); b.type = 'button'; b.addEventListener('click', () => { show(b.textContent); done.way = b.textContent; keep(); }); row.append(b); }
+      body.append(row); show(ways.some((w) => w.dataset.name === done.way) ? done.way : ways[0].dataset.name);
     }
     body.append(...parts);
-    const note = document.querySelector('.note'); if (note) body.append(note.cloneNode(true));
+    for (const note of document.querySelectorAll('.note')) body.append(note.cloneNode(true));
+    body.append(clear);
     tray = make('div', 'tray'); tray.hidden = true;
     const top = make('div', 'cook-top'); top.append(bar, tray);
     dialog.append(top, body); document.body.append(dialog);
@@ -149,5 +166,6 @@
   };
   const start = () => { if (!dialog) { build(); timers.forEach(addRow); changed(); } };
   btn.addEventListener('click', () => { start(); wake(); open(); });
+  btnText();
   if (timers.length) start();
 })();

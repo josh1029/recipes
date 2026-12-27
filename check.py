@@ -10,6 +10,9 @@ bad = []
 squash = lambda t: re.sub(r'\s', '', t)
 if (ROOT / 'CNAME').read_text().strip() != 'josh-britt.com':
     bad.append('CNAME must say josh-britt.com')
+for f in ('404.html', 'stickers/not-found.png'):
+    if not (ROOT / f).exists():
+        bad.append(f'missing {f}')
 for r in recipes:
     s = r['slug']
     for f in (f'{s}.html', f'stickers/{s}.png', f'previews/{s}.jpg', f'downloads/{s}.pdf'):
@@ -35,11 +38,21 @@ with sync_playwright() as p:
                 bad.append(f'{name}: a picture is missing')
             if page.evaluate('document.documentElement.scrollWidth') > width:
                 bad.append(f'{name}: too wide at {width}px')
-            if name != 'index':
+            if name == 'index':
+                for q, slug in (('eggs', 'chatgpt-banana-bread'), ('beef', 'meatballs-and-sauce'), ('oven chicken', 'daddys-chicken')):
+                    page.fill('#search', q)
+                    if not page.locator(f'.card[href="{slug}.html"]').is_visible():
+                        bad.append(f'search for "{q}" misses {slug}')
+            else:
                 want = page.locator('.ing li, .method li').count()
                 page.click('#cook')
                 if page.locator('.cook input').count() != want:
                     bad.append(f'{name}: cook mode is missing steps')
+                page.locator('.cook input').first.check()
+                page.reload()
+                page.click('#cook')
+                if not page.locator('.cook input').first.is_checked():
+                    bad.append(f'{name}: cook mode forgets checkmarks')
     browser.close()
 print('\n'.join(bad) if bad else f'All good: {len(recipes)} recipes')
 sys.exit(bool(bad))

@@ -13,7 +13,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel
 
 
 def page(title, desc, nav, main, foot, script='', path='', image='home', share=''):
-    return f'''<!doctype html>
+    html = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,10 +47,19 @@ def page(title, desc, nav, main, foot, script='', path='', image='home', share='
 {script}</body>
 </html>
 '''
+    if path == '404.html':  # shown at any address, so its links start from the top of the site
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">')
+        html = '\n'.join(l for l in html.split('\n') if 'rel="canonical"' not in l and 'og:url' not in l)
+    return html
 
 
 def tags(r):
     return ''.join(f'<span class="tag">{e(t)}</span>' for t in r['tags'])
+
+
+def foods(r):
+    """Ingredient text for the home page search. Pans and other equipment are left out."""
+    return ' | '.join(i for b in r['ingredients'] if b.get('heading') != 'Equipment' for i in b['items'])
 
 
 def step(s):
@@ -64,12 +73,14 @@ def recipe_page(r):
     ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
     method = '\n'.join(f'<div class="part" data-name="{e(b.get("heading", ""))}">' + head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
                        + ('<ol>' + ''.join(map(step, b['steps'])) + '</ol>' if b.get('steps') else '') + '</div>' for b in r['method'])
-    note = f'\n<div class="note"><span class="eyebrow">{e(r["note"][0])}</span><p>{e(r["note"][1])}</p></div>' if r.get('note') else ''
+    notes = r.get('note') or []
+    notes = [notes] if notes and isinstance(notes[0], str) else notes
+    note = ''.join(f'\n<div class="note"><span class="eyebrow">{e(t)}</span><p>{e(x)}</p></div>' for t, x in notes)
     main = f'''<section class="intro hero"><img class="sticker" src="stickers/{r["slug"]}.png" alt="" width="520" height="464">
 <div class="row"><span class="eyebrow meal">{e(r["meal"])}</span><div class="tags">{tags(r)}</div></div>
 <h1>{e(r["title"])}</h1>
 <p class="lead">{e(r["desc"])}</p>{facts}
-<div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download recipe (PDF)</a><button type="button" class="cook-btn" id="cook" data-tags="{e("|".join(r["tags"]))}" hidden>Start cook mode</button></div>
+<div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download PDF</a><button type="button" class="cook-btn" id="cook" data-tags="{e("|".join(r["tags"]))}" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
 <div class="ing"><h2>Ingredients</h2>
@@ -89,7 +100,7 @@ def index(recipes):
         btns = ''.join(f'<button type="button" data-key="{key}" data-value="{e(n)}" aria-pressed="{"true" if n == "All" else "false"}">{e(n)}</button>' for n in ['All'] + names).replace('>All<', f'>All {"meals" if key == "meal" else "methods"}<')
         return f'<div class="group" role="group" aria-label="{label}"><span class="label">{label}</span><div class="row">{btns}</div></div>'
 
-    cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}">
+    cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}" data-ingredients="{e(foods(r))}">
 <div class="top" style="background:{r["tint"]}"><span>{e(r.get("time", ""))}</span><img src="stickers/{r["slug"]}.png" alt="" width="520" height="464"></div>
 <div class="body"><span class="eyebrow meal">{e(r["meal"])}</span><h3>{e(r["title"])}</h3><p>{e(r["desc"])}</p>{f'<span class="yield">{e(r["yield"])}</span>' if r.get("yield") else ""}<div class="tags">{tags(r)}</div></div>
 </a>''' for r in recipes)
@@ -112,8 +123,19 @@ def index(recipes):
                 '<span class="made">Made for friends and family. New recipes added as they are cooked.</span>', '<script src="filter.js"></script>\n')
 
 
+def not_found():
+    main = '''<section class="intro lost"><img class="sticker" src="stickers/not-found.png" alt="" width="520" height="464">
+<h1>Recipe not found</h1>
+<p class="lead">This page isn’t on the menu. The link may be mistyped, or the recipe may have moved.</p>
+<div class="save"><a class="btn" href="./">See all recipes</a></div>
+</section>'''
+    return page(f'Recipe not found | {SITE}', 'This page isn’t on the menu.', '<a href="./">All recipes</a>', main,
+                '<a href="./">Back to all recipes</a>', path='404.html', share='Recipe not found')
+
+
 recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
 (ROOT / 'index.html').write_text(index(recipes), encoding='utf-8')
+(ROOT / '404.html').write_text(not_found(), encoding='utf-8')
 for r in recipes:
     (ROOT / f'{r["slug"]}.html').write_text(recipe_page(r), encoding='utf-8')
 print(f'Built {len(recipes)} recipes')
