@@ -41,7 +41,8 @@ def step(s):
 
 
 def recipe_page(r):
-    facts = ''.join(f'<div class="fact"><span>{e(k)}</span><span class="serif">{e(v)}</span></div>' for k, v in r['facts'])
+    facts = ''.join(f'<div class="fact"><span>{e(k)}</span><span class="serif">{e(v)}</span></div>' for k, v in r.get('facts', []))
+    facts = f'\n<div class="facts">{facts}</div>' if facts else ''
     head = lambda b: f'<h3>{e(b["heading"])}</h3>\n' if b.get('heading') else ''
     ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
     method = '\n'.join(head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
@@ -50,8 +51,7 @@ def recipe_page(r):
     main = f'''<section class="intro">
 <div class="row"><span class="eyebrow meal">{e(r["meal"])}</span><div class="tags">{tags(r)}</div></div>
 <h1>{e(r["title"])}</h1>
-<p class="lead">{e(r["desc"])}</p>
-<div class="facts">{facts}</div>
+<p class="lead">{e(r["desc"])}</p>{facts}
 </section>
 <section class="cols">
 <div class="ing"><h2>Ingredients</h2>
@@ -71,7 +71,7 @@ def index(recipes):
         return f'<div class="group" role="group" aria-label="{label}"><span class="label">{label}</span><div class="row">{btns}</div></div>'
 
     cards = '\n'.join(f'''<a class="card" href="{r["slug"]}.html" data-meal="{e(r["meal"])}" data-tags="{e("|".join(r["tags"]))}">
-<div class="top" style="background:{r["tint"]}">{e(r["time"])}</div>
+<div class="top" style="background:{r["tint"]}">{e(r.get("time", ""))}</div>
 <div class="body"><span class="eyebrow meal">{e(r["meal"])}</span><h3>{e(r["title"])}</h3><p>{e(r["desc"])}</p>{f'<span class="yield">{e(r["yield"])}</span>' if r.get("yield") else ""}<div class="tags">{tags(r)}</div></div>
 </a>''' for r in recipes)
     lead = 'Tried-and-true favorites for the people we love to feed. Search, scroll, and cook something good tonight.'
