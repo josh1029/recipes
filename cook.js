@@ -87,12 +87,14 @@
     }
     if (row.children.length) item.append(row);
   };
+  // A checkmark belongs to the original words, so it stays put when the recipe size changes.
+  const words = (li) => { const n = li.cloneNode(true); for (const s of n.querySelectorAll('[data-one]')) s.textContent = s.dataset.one; return n.textContent; };
   const checks = (list, part) => {
     const out = make(list.tagName, 'checks');
     for (const li of list.children) {
       const item = make('li'), label = make('label'), box = make('input'), text = make('span');
       box.type = 'checkbox';
-      const mark = part + ': ' + li.textContent;
+      const mark = part + ': ' + words(li);
       box.checked = done.marks.includes(mark);
       box.addEventListener('change', () => {
         done.marks = done.marks.filter((m) => m !== mark); if (box.checked) done.marks.push(mark);
@@ -129,7 +131,8 @@
       for (const b of dialog.querySelectorAll('.checks input')) b.checked = false;
       done.marks = []; keep(); clear.hidden = true; ing.open = true; dialog.scrollTo(0, 0); exit.focus();
     });
-    const ing = make('details'); ing.open = true; ing.append(make('summary', '', 'Ingredients'));
+    const ing = make('details'); ing.open = true; const sum = make('summary', '', 'Ingredients'), size = make('span', 'size', document.querySelector('#size option:checked:not([value="1"])')?.textContent);
+    size.dataset.size = ''; sum.append(size); ing.append(sum);
     for (const n of document.querySelector('.ing').children) {
       if (n.tagName === 'UL') ing.append(checks(n, 'Ingredients')); else if (n.tagName === 'H3') ing.append(make('h4', '', n.textContent));
     }

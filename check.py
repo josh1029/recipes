@@ -3,10 +3,13 @@ import json, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from amounts import plain
 
 ROOT = Path(__file__).resolve().parent
 recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
 bad = []
+for b in [b for r in recipes for b in r['ingredients']]:
+    b['items'] = [plain(i) for i in b['items']]
 squash = lambda t: re.sub(r'\s', '', t).replace('ʼ', '’')  # PDFs can store ’ as ʼ
 if (ROOT / 'CNAME').read_text().strip() != 'josh-britt.com':
     bad.append('CNAME must say josh-britt.com')
@@ -23,7 +26,7 @@ for r in recipes:
     if (ROOT / f'downloads/{s}.pdf').exists():
         pdf = PdfReader(ROOT / f'downloads/{s}.pdf')
         text = squash(' '.join(p.extract_text() for p in pdf.pages))
-        steps = [x if isinstance(x, str) else x[0] for b in r['method'] for x in b.get('steps', [])]
+        steps = [plain(x if isinstance(x, str) else x[0]) for b in r['method'] for x in b.get('steps', [])]
         if len(pdf.pages) != 1:
             bad.append(f'{s}: PDF is {len(pdf.pages)} pages')
         bad += [f'{s}: PDF is out of date, missing "{t}"' for t in [i for b in r['ingredients'] for i in b['items']] + steps if squash(t) not in text]
@@ -44,6 +47,15 @@ with sync_playwright() as p:
                     if not page.locator(f'.card[href="{slug}.html"]').is_visible():
                         bad.append(f'search for "{q}" misses {slug}')
             else:
+                first = page.locator('.ing').text_content()
+                bad += [f'{name}: add the word after the amount to WORDS in scale.js: "{t}"' for t in page.evaluate(
+                    '[...document.querySelectorAll(".ing li [data-scale]")].filter(n => !resizeAmounts(n.dataset.scale, 2).known).map(n => n.textContent)')]
+                page.select_option('#size', '2')
+                if page.locator('.ing').text_content() == first or page.locator('.ing li', has_text='{').count():
+                    bad.append(f'{name}: recipe size does not change the amounts')
+                page.select_option('#size', '1')
+                if page.locator('.ing').text_content() != first:
+                    bad.append(f'{name}: going back to 1× does not restore the recipe')
                 want = page.locator('.ing li, .method li').count()
                 page.click('#cook')
                 if page.locator('.cook input').count() != want:

@@ -32,12 +32,13 @@
 <div class="row"><span class="eyebrow meal">Dessert</span><div class="tags"><span class="tag">Oven</span></div></div>
 <h1>Oreo Cake</h1>
 <p class="lead">A four-ingredient cake made from crushed Oreos and milk, with a melted Hershey’s bar smeared over the top.</p>
-<div class="facts"><div class="fact"><span>Bake time</span><span class="serif">20 to 25 min</span></div><div class="fact"><span>Serves</span><span class="serif">8</span></div><div class="fact"><span>Oven temp</span><span class="serif">350°F</span></div></div>
+<div class="facts"><div class="fact"><span>Bake time</span><span class="serif">20 to 25 min</span></div><div class="fact"><span>Serves</span><span class="serif"><span data-scale="{8}">8</span></span></div><div class="fact"><span>Oven temp</span><span class="serif">350°F</span></div></div>
 <div class="save"><a class="btn" href="downloads/oreo-cake.pdf" download="oreo-cake.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download PDF</a><button type="button" class="cook-btn" id="cook" data-tags="Oven" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
-<div class="ing"><h2>Ingredients</h2>
-<ul><li>28 Oreos</li><li>1 cup milk</li><li>1 teaspoon baking soda</li><li>1 Hershey’s chocolate bar</li></ul>
+<div class="ing"><div class="ing-top"><h2>Ingredients</h2><label class="scale" id="scale" hidden>Size <select id="size"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option><option value="2">2×</option><option value="3">3×</option></select></label></div>
+<p class="scale-note" id="scale-note" aria-live="polite" hidden><strong><span data-scale="Serves {8}">Serves 8</span>.</strong> The pan size, cooking times, and PDF stay the same as the original recipe.</p>
+<ul><li><span data-scale="{28} Oreos">28 Oreos</span></li><li><span data-scale="{1} cup milk">1 cup milk</span></li><li><span data-scale="{1} teaspoon baking soda">1 teaspoon baking soda</span></li><li><span data-scale="{1} Hershey’s chocolate bar">1 Hershey’s chocolate bar</span></li></ul>
 <h3>Equipment</h3>
 <ul><li>9 x 5 pan</li></ul></div>
 <div class="method"><h2>Method</h2>
@@ -45,6 +46,7 @@
 </section>
 </main>
 <footer><div class="wrap bar"><span class="brand serif">Recipes by Chef Brittany</span><a href="./">Back to all recipes</a></div></footer>
+<script src="scale.js"></script>
 <script src="cook.js"></script>
 </body>
 </html>

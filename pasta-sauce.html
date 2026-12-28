@@ -32,12 +32,13 @@
 <div class="row"><span class="eyebrow meal">Dinner</span><div class="tags"><span class="tag">Stovetop</span><span class="tag">Slow cooker</span></div></div>
 <h1>Pasta Sauce</h1>
 <p class="lead">A garlicky tomato sauce with basil, oregano, and bay leaves. Everything goes in the pot at once.</p>
-<div class="facts"><div class="fact"><span>Slow cooker</span><span class="serif">6 hr on low</span></div><div class="fact"><span>Stovetop</span><span class="serif">2 hr</span></div><div class="fact"><span>Serves</span><span class="serif">16 to 24 (½ to ¾ cup each)</span></div></div>
+<div class="facts"><div class="fact"><span>Slow cooker</span><span class="serif">6 hr on low</span></div><div class="fact"><span>Stovetop</span><span class="serif">2 hr</span></div><div class="fact"><span>Serves</span><span class="serif"><span data-scale="{16 to 24} (½ to ¾ cup each)">16 to 24 (½ to ¾ cup each)</span></span></div></div>
 <div class="save"><a class="btn" href="downloads/pasta-sauce.pdf" download="pasta-sauce.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download PDF</a><button type="button" class="cook-btn" id="cook" data-tags="Stovetop|Slow cooker" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
-<div class="ing"><h2>Ingredients</h2>
-<ul><li>2 (28 oz) cans Tuttorosso tomato sauce</li><li>2 (28 oz) cans Tuttorosso crushed tomatoes</li><li>1 tablespoon minced or diced garlic</li><li>2 tablespoons oregano</li><li>2 tablespoons dried basil (you can always use fresh basil)</li><li>6 cracks of black pepper from a grinder</li><li>1 pinch salt</li><li>3 to 5 tablespoons onion powder</li><li>4 to 6 tablespoons garlic powder</li><li>1 tablespoon onion salt</li><li>2 tablespoons garlic salt</li><li>3 bay leaves</li></ul></div>
+<div class="ing"><div class="ing-top"><h2>Ingredients</h2><label class="scale" id="scale" hidden>Size <select id="size"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option><option value="2">2×</option><option value="3">3×</option></select></label></div>
+<p class="scale-note" id="scale-note" aria-live="polite" hidden><strong><span data-scale="Serves {16 to 24}">Serves 16 to 24</span>.</strong> The cooking times and PDF stay the same as the original recipe.</p>
+<ul><li><span data-scale="{2} (28 oz) cans Tuttorosso tomato sauce">2 (28 oz) cans Tuttorosso tomato sauce</span></li><li><span data-scale="{2} (28 oz) cans Tuttorosso crushed tomatoes">2 (28 oz) cans Tuttorosso crushed tomatoes</span></li><li><span data-scale="{1} tablespoon minced or diced garlic">1 tablespoon minced or diced garlic</span></li><li><span data-scale="{2} tablespoons oregano">2 tablespoons oregano</span></li><li><span data-scale="{2} tablespoons dried basil (you can always use fresh basil)">2 tablespoons dried basil (you can always use fresh basil)</span></li><li><span data-scale="{6} cracks of black pepper from a grinder">6 cracks of black pepper from a grinder</span></li><li><span data-scale="{1} pinch salt">1 pinch salt</span></li><li><span data-scale="{3 to 5} tablespoons onion powder">3 to 5 tablespoons onion powder</span></li><li><span data-scale="{4 to 6} tablespoons garlic powder">4 to 6 tablespoons garlic powder</span></li><li><span data-scale="{1} tablespoon onion salt">1 tablespoon onion salt</span></li><li><span data-scale="{2} tablespoons garlic salt">2 tablespoons garlic salt</span></li><li><span data-scale="{3} bay leaves">3 bay leaves</span></li></ul></div>
 <div class="method"><h2>Method</h2>
 <div class="part" data-name="Slow cooker"><h3>Slow cooker</h3>
 <ol><li>Combine everything in a slow cooker.</li><li>Cook on low for 6 hours.</li><li>Remove the bay leaves before serving.</li></ol></div>
@@ -47,6 +48,7 @@
 </section>
 </main>
 <footer><div class="wrap bar"><span class="brand serif">Recipes by Chef Brittany</span><a href="./">Back to all recipes</a></div></footer>
+<script src="scale.js"></script>
 <script src="cook.js"></script>
 </body>
 </html>

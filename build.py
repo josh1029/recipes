@@ -2,6 +2,7 @@
 import json
 from html import escape as e
 from pathlib import Path
+from amounts import in_item, in_step, in_yield, plain
 
 ROOT = Path(__file__).parent
 SITE = 'Recipes by Chef Brittany'
@@ -59,18 +60,35 @@ def tags(r):
 
 def foods(r):
     """Ingredient text for the home page search. Pans and other equipment are left out."""
-    return ' | '.join(i for b in r['ingredients'] if b.get('heading') != 'Equipment' for i in b['items'])
+    return ' | '.join(plain(i) for b in r['ingredients'] if b.get('heading') != 'Equipment' for i in b['items'])
+
+
+def sized(text, find):
+    """Text whose amounts scale.js can change. Left as plain text when it has none."""
+    raw = find(text)
+    return f'<span data-scale="{e(raw)}">{e(plain(raw))}</span>' if '{' in raw else e(text)
 
 
 def step(s):
-    return f'<li>{e(s)}</li>' if isinstance(s, str) else f'<li>{e(s[0])}<span class="tip">{e(s[1])}</span></li>'
+    return f'<li>{sized(s, in_step)}</li>' if isinstance(s, str) else f'<li>{sized(s[0], in_step)}<span class="tip">{sized(s[1], in_step)}</span></li>'
+
+
+def sizer(r):
+    """The Ingredients heading, with the recipe size dropdown beside it. scale.js shows the dropdown."""
+    opts = ''.join(f'<option value="{v}"{" selected" if v == 1 else ""}>{t}</option>' for v, t in ((.5, '½×'), (1, '1×'), (1.5, '1½×'), (2, '2×'), (3, '3×')))
+    makes = f'<strong>{sized(r["yield"], in_yield)}.</strong> ' if r.get('yield') else ''
+    pan = any(b.get('heading') == 'Equipment' for b in r['ingredients'])
+    keep = ['pan size'] * pan + ['cooking times'] * (r['tags'] != ['No-cook']) + ['PDF']
+    keep = ', '.join(keep[:-1]) + (', and ' if len(keep) > 2 else ' and ' if len(keep) > 1 else '') + keep[-1]
+    return f'''<div class="ing-top"><h2>Ingredients</h2><label class="scale" id="scale" hidden>Size <select id="size">{opts}</select></label></div>
+<p class="scale-note" id="scale-note" aria-live="polite" hidden>{makes}The {keep} {"stay" if " and " in keep else "stays"} the same as the original recipe.</p>'''
 
 
 def recipe_page(r):
-    facts = ''.join(f'<div class="fact"><span>{e(k)}</span><span class="serif">{e(v)}</span></div>' for k, v in r.get('facts', []))
+    facts = ''.join(f'<div class="fact"><span>{e(k)}</span><span class="serif">{sized(v, in_yield) if k in ("Makes", "Serves") else e(v)}</span></div>' for k, v in r.get('facts', []))
     facts = f'\n<div class="facts">{facts}</div>' if facts else ''
     head = lambda b: f'<h3>{e(b["heading"])}</h3>\n' if b.get('heading') else ''
-    ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
+    ing = '\n'.join(head(b) + '<ul>' + ''.join(f'<li>{e(plain(i)) if b.get("heading") == "Equipment" else sized(i, in_item)}</li>' for i in b['items']) + '</ul>' for b in r['ingredients'])
     method = '\n'.join(f'<div class="part" data-name="{e(b.get("heading", ""))}">' + head(b) + (f'<p>{e(b["text"])}</p>\n' if b.get('text') else '')
                        + ('<ol>' + ''.join(map(step, b['steps'])) + '</ol>' if b.get('steps') else '') + '</div>' for b in r['method'])
     notes = r.get('note') or []
@@ -83,13 +101,13 @@ def recipe_page(r):
 <div class="save"><a class="btn" href="downloads/{r["slug"]}.pdf" download="{r["slug"]}.pdf">{ICON}Download PDF</a><button type="button" class="cook-btn" id="cook" data-tags="{e("|".join(r["tags"]))}" hidden>Start cook mode</button></div>
 </section>
 <section class="cols">
-<div class="ing"><h2>Ingredients</h2>
+<div class="ing">{sizer(r)}
 {ing}</div>
 <div class="method"><h2>Method</h2>
 {method}{note}</div>
 </section>'''
     return page(f'{r["title"]} | {SITE}', r['desc'], '<a href="./">All recipes</a>', main, '<a href="./">Back to all recipes</a>',
-                '<script src="cook.js"></script>\n', f'{r["slug"]}.html', r['slug'], r['title'])
+                '<script src="scale.js"></script>\n<script src="cook.js"></script>\n', f'{r["slug"]}.html', r['slug'], r['title'])
 
 
 def index(recipes):
