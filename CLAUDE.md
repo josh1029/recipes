@@ -35,7 +35,7 @@ If a recipe can be cooked two ways, give each its own method block with a headin
 
 Write amounts as `½`, `1 ½ cups`, `1 (28 oz) can`, `2 to 3`, and `350°F`. Write times as `45 minutes`, `50 to 60 minutes` or `on low for 6 hours`, because `cook.js` makes timer buttons from those words. Up to an hour gets a countdown; longer shows "Ready around".
 
-The recipe size dropdown (½× to 3×) changes amounts by themselves: the number an ingredient starts with, any cups, tablespoons, teaspoons or sticks in ingredients and steps, and the numbers in `yield` and the `Makes` and `Serves` facts. Equipment, oven temperatures and times never change. Put braces around any other number that should change, such as `Mash the {3} bananas`. For words that only fit the original size, write `{an egg|the eggs}`: the first part shows at 1×, the second at other sizes. If `check.py` asks for a word, add it to `WORDS` in `scale.js`.
+The recipe size dropdown (½× to 3×) changes amounts by itself: the number an ingredient starts with, any cups, tablespoons, teaspoons or sticks in ingredients and steps, and the numbers in `yield` and the `Makes` and `Serves` facts. Equipment, oven temperatures and times never change. Put braces around any other number that should change, such as `Mash the {3} bananas`. For words that only fit the original size, write `{an egg|the eggs}`: the first part shows at 1×, the second at other sizes. If `check.py` asks for a word, add it to `WORDS` in `scale.js`.
 
 For recipes with raw ground meat, offer a note with the safe temperature.
 
