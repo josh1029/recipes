@@ -56,5 +56,10 @@
 "desc":"A cool Greek yogurt and cucumber dip with garlic and dill. Just mix it all together.",
 "facts":[["Makes","About 1 ½ cups"]],
 "ingredients":[{"items":["½ cup grated and drained cucumber","1 cup plain Greek yogurt","½ tablespoon olive oil","1 garlic clove, grated","Sea salt, to taste","Dill, to taste"]}],
-"method":[{"steps":["Mix everything together."]}]}
+"method":[{"steps":["Mix everything together."]}]},
+{"slug":"pasta-salad","title":"Pasta Salad","meal":"Sides","tags":["Stovetop"],"time":"Overnight","tint":"#F6E3A8",
+"desc":"Rotini and chopped vegetables tossed in Italian dressing and dill, then left in the fridge overnight.",
+"facts":[["Chill","Overnight"]],
+"ingredients":[{"items":["1 box rotini pasta","½ bottle Italian dressing","½ package Italian dressing seasoning","2 tablespoons dill weed","Salt and pepper, to taste","Chopped vegetables of choice (I prefer broccoli, carrots, celery, and radish)"]}],
+"method":[{"steps":["In a large pot, bring water to a boil with a pinch of salt.",["Once boiling, cook the pasta to your desired doneness.","I prefer al dente."],"Strain the pasta and place it into a large mixing bowl.","Combine the chopped veggies with the pasta.","Pour the dressing into the bowl and stir.","Add the Italian dressing seasoning, dill, and salt and pepper to taste.",["Leave in the fridge overnight.","Before serving, turn it upside down so all the seasoning gets back to the top."]]}]}
 ]
