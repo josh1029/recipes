@@ -132,8 +132,7 @@ main:not(.home){padding-top:16px;gap:28px}
 .hero{gap:12px}
 .hero .sticker{position:absolute;right:-8px;top:0;width:124px}
 .hero .row,.hero h1{padding-right:124px}
-.hero h1{font-size:34px}
-.hero:has(.tag:only-child) h1{min-height:66px;display:flex;align-items:center}
+.hero h1{font-size:34px;min-height:58px}
 .hero .lead{font-size:17px;line-height:1.5}
 .hero .facts{gap:8px;margin-top:0}
 .hero .fact{padding:8px 12px}.hero .fact span:first-child{font-size:11px}.hero .fact .serif{font-size:18px}
@@ -150,7 +149,7 @@ header.wrap,footer,.save{display:none}
 .wrap{padding:0;max-width:none}
 main{gap:24px}
 .intro{gap:10px}
-h1{font-size:38px}.lead{font-size:15px}h2{font-size:22px}.cols h3{font-size:17px}
+h1{font-size:38px}.hero h1{min-height:0}.lead{font-size:15px}h2{font-size:22px}.cols h3{font-size:17px}
 .hero{padding-right:200px}
 .sticker{position:absolute;right:0;top:-6px;width:180px}
 .facts{gap:8px;margin-top:2px}.fact{padding:8px 14px}.fact .serif{font-size:17px}
