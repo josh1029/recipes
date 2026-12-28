@@ -149,7 +149,7 @@ header.wrap,footer,.save{display:none}
 .wrap{padding:0;max-width:none}
 main{gap:24px}
 .intro{gap:10px}
-h1{font-size:38px}.lead{font-size:15px}h2{font-size:22px}.cols h3{font-size:17px}
+h1{font-size:38px}.hero h1{min-height:0}.lead{font-size:15px}h2{font-size:22px}.cols h3{font-size:17px}
 .hero{padding-right:200px}
 .sticker{position:absolute;right:0;top:-6px;width:180px}
 .facts{gap:8px;margin-top:2px}.fact{padding:8px 14px}.fact .serif{font-size:17px}
