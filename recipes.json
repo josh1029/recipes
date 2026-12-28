@@ -56,5 +56,10 @@
 "desc":"A cool Greek yogurt and cucumber dip with garlic and dill. Just mix it all together.",
 "facts":[["Makes","About 1 ½ cups"]],
 "ingredients":[{"items":["½ cup grated and drained cucumber","1 cup plain Greek yogurt","½ tablespoon olive oil","1 garlic clove, grated","Sea salt, to taste","Dill, to taste"]}],
-"method":[{"steps":["Mix everything together."]}]}
+"method":[{"steps":["Mix everything together."]}]},
+{"slug":"oreo-cake","title":"Oreo Cake","meal":"Dessert","tags":["Oven"],"time":"20 to 25 min","yield":"Serves 8","tint":"#E7D3E0",
+"desc":"A four-ingredient cake made from crushed Oreos and milk, with a melted Hershey’s bar smeared over the top.",
+"facts":[["Bake time","20 to 25 min"],["Serves","8"],["Oven temp","350°F"]],
+"ingredients":[{"items":["28 Oreos","1 cup milk","1 teaspoon baking soda","1 Hershey’s chocolate bar"]},{"heading":"Equipment","items":["9 x 5 pan"]}],
+"method":[{"steps":["Preheat the oven to 350°F.","Put the Oreos in the food processor so they turn to crumbs.","Once all the Oreos are like a powder, add the milk to the bowl.","Stir in the baking soda.","Add to a greased 9 x 5 pan and place in the oven.","Bake for 20 to 25 minutes, until it’s set.","Put the chocolate bar on top and add back in the oven for 3 to 5 minutes, until the chocolate is melted.","Smear the chocolate all around and stick in the freezer just until the chocolate hardens."]}]}
 ]

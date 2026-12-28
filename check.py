@@ -7,7 +7,7 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parent
 recipes = json.loads((ROOT / 'recipes.json').read_text(encoding='utf-8'))
 bad = []
-squash = lambda t: re.sub(r'\s', '', t)
+squash = lambda t: re.sub(r'\s', '', t).replace('ʼ', '’')  # PDFs can store ’ as ʼ
 if (ROOT / 'CNAME').read_text().strip() != 'josh-britt.com':
     bad.append('CNAME must say josh-britt.com')
 for f in ('404.html', 'stickers/not-found.png'):

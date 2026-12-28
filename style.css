@@ -130,7 +130,7 @@ header{padding-top:12px}body:has(.home) header{display:none}
 @media(max-width:640px){
 main:not(.home){padding-top:16px;gap:28px}
 .hero{gap:12px}
-.hero .sticker{position:absolute;right:-8px;top:0;width:124px}
+.hero .sticker{position:absolute;right:-8px;top:-16px;width:124px}
 .hero .row,.hero h1{padding-right:124px}
 .hero h1{font-size:34px}
 .hero .lead{font-size:17px;line-height:1.5}
