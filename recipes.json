@@ -56,5 +56,11 @@
 "desc":"A cool Greek yogurt and cucumber dip with garlic and dill. Just mix it all together.",
 "facts":[["Makes","About 1 ½ cups"]],
 "ingredients":[{"items":["½ cup grated and drained cucumber","1 cup plain Greek yogurt","½ tablespoon olive oil","1 garlic clove, grated","Sea salt, to taste","Dill, to taste"]}],
-"method":[{"steps":["Mix everything together."]}]}
+"method":[{"steps":["Mix everything together."]}]},
+{"slug":"caesar-dressing","title":"Caesar Dressing","meal":"Sides","tags":["Stovetop"],"yield":"Makes about 1 cup","tint":"#F6E3A8",
+"desc":"A homemade Caesar with parmesan, Dijon mustard, lemon, and garlic, thickened with a soft boiled egg yolk.",
+"facts":[["Makes","About 1 cup"],["Egg","3 to 4 min"],["Keeps","1 week in the fridge"]],
+"ingredients":[{"items":["¼ cup parmesan, shredded","½ cup olive oil","1 tablespoon Dijon mustard","2 tablespoons Worcestershire sauce","Salt and pepper, to taste","Juice from ½ lemon, or 1 squeeze of lemon juice","3 cloves garlic, minced","1 yolk from a soft boiled egg"]}],
+"method":[{"steps":["Soft boil an egg for 3 to 4 minutes.","Combine the olive oil, parmesan, mustard, Worcestershire sauce, salt and pepper, and lemon juice.","Mix in the garlic.",["Mix in the yolk from the soft boiled egg.","You should be able to crack it open."],"Let it sit for a few minutes to thicken.","Adjust the flavors to your preferences."]}],
+"note":["Storing it","Lasts in the fridge for 1 week."]}
 ]
